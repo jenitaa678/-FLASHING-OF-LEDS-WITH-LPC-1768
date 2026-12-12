@@ -35,54 +35,59 @@ Command: fromelf --bin projectname.axf --output filename.bin
 ⮚	Check the project folder for the generated .Bin file.
 
 # ADD FILES:
-   Target1:
-   Source group1:
-   Startuplpc17xx.s, main.c (t), delay.c (t), systemlpc17xx.c (t), gpio.c (t)
-   Header:
-   Delay.h, stdutils.h, gpioi.h
-
-
+Target1:
+Source group1:
+Startuplpc17xx.s, main.c (t), delay.c (t), systemlpc17xx.c (t), gpio.c (t)
+Header:
+Delay.h, stdutils.h, gpioi.h
 
 # PIN DIAGRAM :
- <img width="1037" height="665" alt="image" src="https://github.com/user-attachments/assets/260f4bbf-0ddc-4ed4-b628-af1e5e51b1e4" />
+<img width="1041" height="657" alt="image" src="https://github.com/user-attachments/assets/110e0233-9780-409f-accd-6927d3581cc3" />
 
+
+ 
 
 # CIRCUIT DIAGRAM:
- <img width="883" height="457" alt="image" src="https://github.com/user-attachments/assets/d2694915-a6e9-42c8-af0a-33eeeb160821" />
+ <img width="927" height="533" alt="image" src="https://github.com/user-attachments/assets/30a17dca-792f-492d-98b6-422aa01a64fe" />
+
 
  
 # PROGRAM:
-      #include <lpc17xx.h>
-      #include "delay.h"      
-      #include "gpio.h"
-      
-      #define LED P1_29        
-      
-      /* start the main program */
-      int main()
-      {
-          SystemInit();                         
-          GPIO_PinFunction(LED,PINSEL_FUNC_0);   
-          GPIO_PinDirection(LED,OUTPUT);        
-          GPIO_PinWrite(LED,LOW);
-   
-       while(1)
-       {
-           /* Turn On all the leds and wait for 100ms */
-           GPIO_PinWrite(LED,HIGH);           
-           DELAY_ms(100);
-   
-           GPIO_PinWrite(LED,LOW);           
-           DELAY_ms(100);
-       }
-      }
-   
-    
-# Output:
-<img width="551" height="572" alt="image" src="https://github.com/user-attachments/assets/a712aeba-11b0-4005-ab32-4a9cd8b48f5f" />
 
-# RESULT:
+```
+#include <lpc17xx.h>
+#include "delay.h"      
+#include "gpio.h"
+
+#define LED P1_29        
+
+/* start the main program */
+int main()
+{
+    SystemInit();                         
+    GPIO_PinFunction(LED,PINSEL_FUNC_0);   
+    GPIO_PinDirection(LED,OUTPUT);        
+    GPIO_PinWrite(LED,LOW);
+
+    while(1)
+    {
+        /* Turn On all the leds and wait for 100ms */
+        GPIO_PinWrite(LED,HIGH);           
+        DELAY_ms(100);
+
+        GPIO_PinWrite(LED,LOW);           
+        DELAY_ms(100);
+    }
+}
+```
+
+# Output:
+
+<img width="580" height="485" alt="image" src="https://github.com/user-attachments/assets/356e9ede-0ca0-4896-aeff-3aba8c08e7bf" />
+
+# Result:
 The experiment on toggling an LED with the ARM LPC1768 microcontroller was successfully performed. The LED flashed ON and OFF at regular intervals as programmed, confirming correct interfacing and functioning of the GPIO operations. The code compiled without errors, and all hardware connections were verified to work as expected. The experiment demonstrated the basic use of GPIO for output and timing control using software delays.
+
 
 
 
